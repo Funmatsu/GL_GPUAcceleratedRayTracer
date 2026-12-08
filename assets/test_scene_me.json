@@ -38,7 +38,7 @@
       "ks": 0.0,
 
       "pc": 1.0,
-      "material": 3,
+      "material": 1,
       "visible": true
     },
 
@@ -103,7 +103,7 @@
       "pc": 1.0,
       "material": 2,
       "roughness": 0.75,
-      "luminousity": 0,
+      "luminousity": 10,
       "visible": true
     },
 
@@ -125,6 +125,7 @@
 
       "pc": 1.0,
       "material": 0,
+      "luminousity": 0,
       "visible": true
     },
     {
@@ -197,6 +198,24 @@
     },
     {
       "type": "sphere",
+      "centre": [ 170, 60, -250 ],
+      "radius": 50,
+      "ac": [ 0, 0, 0 ],
+      "dc": [ 1, 0.8, 0.8 ],
+      "sc": [ 1, 1, 1 ],
+
+      "ka": 0,
+      "kd": 1,
+      "ks": 1,
+      "pc": 50,
+
+      "material": 1,
+      "luminousity":  0,
+      "roughness": 0.2,
+      "visible":  false
+    },
+    {
+      "type": "sphere",
       "centre": [ 460, 60, -450 ],
       "radius": 50,
       "ac": [ 0, 0, 0 ],
@@ -230,8 +249,9 @@
       "roughness": 0,
       "luminousity": 100,
       "ior": 1.5,
-      "visible":  false
+      "visible": false
     },
+
     {
       "type": "rectangle",
       "p1": [ 243, 548, -327 ],
@@ -250,7 +270,7 @@
       "pc": 1.0,
       "material": 0,
 
-      "luminousity": 1000,
+      "luminousity": 100,
       "visible": true
     }
   ],
@@ -268,7 +288,7 @@
 
       "n": 5,
       "usecenter": true,
-      "use":  false
+      "use":  true
     }
   ],
 

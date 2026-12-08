@@ -1,6 +1,13 @@
 #include "glShader.h"
 
 glShader::glShader(){}
+void glShader::createFromFiles(string vertexpath, string fragmentpath, string computepath) {
+	string vertexcode = parsefile(vertexpath); string fragmentcode = parsefile(fragmentpath);
+	string computecode = parsefile(computepath);
+
+	compileNlinkShader(vertexcode.c_str(), fragmentcode.c_str(), computecode.c_str());
+}
+
 void glShader::createFromFiles(string vertexpath, string fragmentpath) {
 	string vertexcode = parsefile(vertexpath); string fragmentcode = parsefile(fragmentpath);
 
@@ -64,6 +71,30 @@ void glShader::compileNlinkShader(const char* vertexshader, const char* fragment
 	
 	glDeleteShader(vsh);
 	glDeleteShader(fsh);
+}
+
+void glShader::compileNlinkShader(const char* vertexshader, const char* fragmentshader, const char* computeshader) {
+	unsigned int vsh = compile(GL_VERTEX_SHADER, vertexshader),
+		fsh = compile(GL_FRAGMENT_SHADER, fragmentshader), csh = compile(GL_COMPUTE_SHADER, computeshader);
+
+	shid = glCreateProgram();
+	glAttachShader(shid, vsh);
+	glAttachShader(shid, fsh);
+	glAttachShader(shid, csh);
+
+	glLinkProgram(shid);
+	int ok;
+	glGetProgramiv(shid, GL_LINK_STATUS, &ok);
+
+	if (!ok) {
+		char errLog[512];
+		glGetProgramInfoLog(shid, 512, NULL, errLog);
+		cout << "Linking unsuccessful: \n" << errLog << endl;
+	}
+
+	glDeleteShader(vsh);
+	glDeleteShader(fsh);
+	glDeleteShader(csh);
 }
 
 void glShader::compileNlinkShader(const char* computeshader) {

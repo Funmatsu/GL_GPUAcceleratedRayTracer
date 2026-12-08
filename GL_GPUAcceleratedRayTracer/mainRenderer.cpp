@@ -314,6 +314,7 @@ int main() {
 	m.sendMesh(verts, inds);
 	glTexture gltx(1600, 900);
 	glShader glsh, comsh;
+	//glsh.createFromFiles(vshader, fshader, cshader);
 	glsh.createFromFiles(vshader, fshader);
 	comsh.createFromFiles(cshader);
 
@@ -376,14 +377,14 @@ int main() {
 	float step = 5*(1e-1)*gc;
 	vec2 yawpitch = vec2(0);
 	int rate = 0;
-	//glBindBuffer(GL_SHADER_STORAGE_BUFFER, csbo);
-	//glBufferData(GL_SHADER_STORAGE_BUFFER, cameras.size() * sizeof(glCamera), cameras.data(), GL_DYNAMIC_DRAW);
-	//glBindBufferBase(GL_SHADER_STORAGE_BUFFER, ++shidx, csbo);
+	glBindBuffer(GL_SHADER_STORAGE_BUFFER, csbo);
+	glBufferData(GL_SHADER_STORAGE_BUFFER, cameras.size() * sizeof(glCamera), cameras.data(), GL_DYNAMIC_DRAW);
+	glBindBufferBase(GL_SHADER_STORAGE_BUFFER, ++shidx, csbo);
 
-	//glDispatchCompute(frame_mult * (1600) / 32, frame_mult * (900) / 32, 1);
-	//comsh.use();
-	//gltx.use();
-	//gltx.bind();
+	glDispatchCompute((1600) / frame_mult, (900) / frame_mult, 1);
+	comsh.use();
+	gltx.use();
+	gltx.bind();
 	while (!mainWind.shouldClose()) {
 		
 		bool pressed = 0;
@@ -448,26 +449,21 @@ int main() {
 			}
 
 			comsh.use();
-			gltx.use();
 			
-			//if(rate++ % 5){
-				glBindBuffer(GL_SHADER_STORAGE_BUFFER, csbo);
-				glBufferData(GL_SHADER_STORAGE_BUFFER, cameras.size() * sizeof(glCamera), cameras.data(), GL_DYNAMIC_DRAW);
-				glBindBufferBase(GL_SHADER_STORAGE_BUFFER, ++shidx, csbo);
-				glDispatchCompute((1600) / frame_mult, (900) / frame_mult, 1);
-			//}
-				auto end = chrono::high_resolution_clock::now();
-				cout << chrono::duration<double>(end - start).count() << endl;
+			glBindBuffer(GL_SHADER_STORAGE_BUFFER, csbo);
+			glBufferData(GL_SHADER_STORAGE_BUFFER, cameras.size() * sizeof(glCamera), cameras.data(), GL_DYNAMIC_DRAW);
+			glBindBufferBase(GL_SHADER_STORAGE_BUFFER, ++shidx, csbo);
+			glDispatchCompute((1600) / frame_mult, (900) / frame_mult, 1);
 			
 			glFinish();
 			glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
 
 			glsh.use();
-			gltx.bind();
-		}
+			//gltx.bind();
+		}	
 		m.drawMesh();
-		//auto end = chrono::high_resolution_clock::now();
-		////cout << chrono::duration<double>(end - start).count() << endl;
+		auto end = chrono::high_resolution_clock::now();
+		//cout << chrono::duration<double>(end - start).count() << endl;
 	}
 }
 

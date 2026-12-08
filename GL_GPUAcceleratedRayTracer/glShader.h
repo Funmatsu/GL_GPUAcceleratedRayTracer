@@ -12,6 +12,7 @@ class glShader
 {
 public:
 	glShader();
+	void createFromFiles(string vertexCode, string fragmentpath, string computepath);
 	void createFromFiles(string vertexCode, string fragmentpath);
 	void createFromFiles(string computeCode);
 
@@ -19,6 +20,7 @@ public:
 
 	unsigned int compile(GLenum type, const char* code);
 	void compileNlinkShader(const char* vertexshader, const char* fragmentshader);
+	void compileNlinkShader(const char* vertexshader, const char* fragmentshader, const char* computeshader);
 	void compileNlinkShader(const char* computeshader);
 
 	unsigned int getid() { return shid; }
